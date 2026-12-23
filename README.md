@@ -1,87 +1,85 @@
-# SpendSmart — Smart Expense & Budget Manager
-**MCA Technical Training Postgraduate Project**
+# SpendSmart — Expense & Budget Manager
 
-[![MERN Stack](https://img.shields.io/badge/Stack-React%20%7C%20Node%20%7C%20Express%20%7C%20MongoDB-blue.svg)](https://nodejs.org)
-[![Bootstrap 5](https://img.shields.io/badge/UI-Bootstrap%205-purple.svg)](https://getbootstrap.com)
-[![JWT Auth](https://img.shields.io/badge/Security-JWT%20%2B%20Bcrypt-green.svg)](https://jwt.io)
+**Product case study by [Gautam Mishra](https://www.linkedin.com/in/gautam-mishra-pm/) · MCA (AI & ML), Chandigarh University**
 
-SpendSmart is a full-stack personal finance and budget tracking web application built specifically for postgraduate MCA Technical Training demonstrations. It allows users to record earnings, manage expenses, set category-wise monthly budgets, monitor utilization with color-coded alerts, and view interactive financial analytics.
+SpendSmart is a full-stack personal-finance web app that helps users record income and expenses, set category-wise monthly budgets, and see — before month-end — where their money is going.
 
----
+## The problem
 
-## 1. Key Features
-- **User Authentication:** Secure registration and login using JWT tokens and bcrypt password hashing with rate-limiting.
-- **Strict Data Isolation:** Multi-tenant database design where users strictly access their own financial records.
-- **Dynamic Financial Dashboard:** Real-time summary cards for Total Income, Total Expenses, Net Balance, and Transaction Count.
-- **Visual Analytics:** Interactive 6-month trend bar charts and category expense breakdown doughnut charts powered by Chart.js.
-- **Budget Tracking & Over-limit Alerts:** Set category limits per month; automatic warnings at 80% and over-budget alerts at 100%.
-- **Comprehensive Transaction Management:** Filter by Income/Expense, category, and date range; search by notes; full CRUD operations.
-- **Indian Financial Standard:** Currency natively formatted in Indian Rupees (₹ - INR) with standard numeral grouping.
+People often track spending in scattered notes or not at all, so overspending in a category is noticed only after the month ends. A useful tracker has to make three things effortless: logging a transaction, seeing the current picture, and getting warned while there is still time to adjust.
 
----
+## Who it is for
 
-## 2. Technology Stack
-- **Frontend:** React 18, React Router v6, Bootstrap 5, Bootstrap Icons, Axios, Chart.js, react-chartjs-2, Vite.
-- **Backend:** Node.js, Express.js, REST API architecture, express-rate-limit, CORS.
-- **Security:** JSON Web Tokens (JWT), bcryptjs for salt hashing.
-- **Database:** MongoDB Community Server / MongoDB Atlas with Mongoose ODM.
+- Students and early-career professionals managing a monthly budget in INR
+- Anyone who wants category budgets with clear over-limit warnings, without a spreadsheet
 
----
+## What I built
 
-## 3. Installation & Setup Guide (Windows PowerShell)
+- **Accounts & data isolation** — registration/login with JWT and bcrypt password hashing, rate limiting, and per-user data separation
+- **Dashboard** — total income, total expenses, net balance, and transaction count at a glance
+- **Visual analytics** — 6-month income/expense trend chart and category breakdown (Chart.js)
+- **Budget guardrails** — monthly category limits with warnings at 80% and over-budget alerts at 100%
+- **Transaction management** — full CRUD, filters by type/category/date range, and search by notes
+- **INR-first formatting** — Indian Rupee formatting with Indian numeral grouping
 
-### Prerequisites
-- Node.js (v18+ or v20+) and npm installed.
-- MongoDB installed locally on `mongodb://127.0.0.1:27017` or a MongoDB Atlas connection string.
+## Product decisions
 
-### Step 1: Clone / Navigate to Project
-```powershell
-cd "c:\Users\gauta\OneDrive\Desktop\tt sem 3\food\spendsmart"
+- **Warn at 80%, not only at 100%** — an alert after the limit is crossed is a report; an alert at 80% is still actionable.
+- **Dashboard before detail** — summary cards and charts answer "am I okay this month?" before users dig into transactions.
+- **Strict per-user isolation** — financial data is sensitive, so every record is scoped to its owner by design.
+- **INR as the default** — formatting matches how the target users actually read amounts.
+
+## Metrics I would track next
+
+No usage results are claimed for this project. If SpendSmart were launched, I would measure:
+
+- Activation: % of new users who log a first transaction and set a first budget
+- Engagement: weekly active users and transactions logged per active user
+- Budget health: % of budgets that stay within limit; how often the 80% warning precedes staying under budget
+- Retention: % of users still logging transactions in month 2 and month 3
+
+## Learnings
+
+- The hardest product problem in finance tools is not the chart — it is getting users to log consistently, so low-friction entry matters more than extra reports.
+- Alerts need thresholds and timing designed around user behaviour, not just data.
+- Security basics (hashed passwords, token auth, rate limiting, data isolation) are product requirements, not afterthoughts.
+
+## Tech stack
+
+- **Frontend:** React 18, React Router v6, Bootstrap 5, Axios, Chart.js, Vite
+- **Backend:** Node.js, Express.js REST API, express-rate-limit, CORS
+- **Security:** JWT, bcryptjs
+- **Database:** MongoDB (local or Atlas) with Mongoose
+
+## Run it locally
+
+Prerequisites: Node.js 18+ and MongoDB (local or Atlas).
+
+```bash
+git clone https://github.com/gautam7003/spendsmart.git
+cd spendsmart
 ```
 
-### Step 2: Configure Environment Variables
-Inside `spendsmart/server/.env`:
+Create `server/.env` (never commit real secrets):
+
 ```env
 PORT=5000
 MONGODB_URI=mongodb://127.0.0.1:27017/spendsmart_db
-JWT_SECRET=spendsmart_mca_super_secret_jwt_key_2026
-CLIENT_URL=http://localhost:5173
-NODE_ENV=development
+JWT_SECRET=<replace-with-a-long-random-secret>
 ```
 
-### Step 3: Install Dependencies
-```powershell
-# Install backend dependencies
-cd server
-npm install
+```bash
+# Terminal 1 — backend (http://localhost:5000)
+cd server && npm install && npm run dev
 
-# Install frontend dependencies
-cd ../client
-npm install
+# Terminal 2 — frontend (http://localhost:5173)
+cd client && npm install && npm run dev
 ```
 
-### Step 4: Run the Application
-Open two PowerShell terminals:
+## Documentation
 
-**Terminal 1 (Backend API):**
-```powershell
-cd "spendsmart\server"
-npm run dev
-# Server will run on http://localhost:5000
-```
-
-**Terminal 2 (Frontend Client):**
-```powershell
-cd "spendsmart\client"
-npm run dev
-# Frontend will run on http://localhost:5173
-```
-
-Now open your web browser at **`http://localhost:5173`**.
+See the `docs/` folder for the REST API documentation, test cases / QA validation matrix, and the academic project report.
 
 ---
 
-## 4. Documentation Index
-- [REST API Documentation](docs/API_DOCUMENTATION.md)
-- [Test Cases & QA Validation Matrix](docs/TEST_CASES.md)
-- [Academic Report & Viva Guide](docs/PROJECT_REPORT_AND_VIVA.md)
+Built by Gautam Mishra — MCA (AI & ML), Chandigarh University · [LinkedIn](https://www.linkedin.com/in/gautam-mishra-pm/)
