@@ -83,3 +83,8 @@ See the `docs/` folder for the REST API documentation, test cases / QA validatio
 ---
 
 Built by Gautam Mishra — MCA (AI & ML), Chandigarh University · [LinkedIn](https://www.linkedin.com/in/gautam-mishra-pm/)
+
+
+## Licence
+
+MIT — see [LICENSE](LICENSE).
